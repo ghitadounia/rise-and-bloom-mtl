@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rise and Bloom — Le guide qu'on aurait aimé avoir</title>
+<meta name="description" content="Rise and Bloom : guides, outils gratuits, vidéos et Sessions en personne pour les étudiant·e·s et nouveaux diplômé·e·s au Canada. Newsletter chaque semaine, en français et en anglais." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%232F49D1'/><path d='M8 21a8 8 0 0 1 16 0z' fill='%23F6D365'/><path d='M6 21.5h20' stroke='%23F4F0E8' stroke-width='1.6' stroke-linecap='round'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<style>
+/* ================= Cobalt Studio — jetons ================= */
+:root{
+  --fond:#F4F0E8; --surface:#FFFFFF; --cobalt:#2F49D1; --cobalt-fonce:#2238A8;
+  --beurre:#F6D365; --encre:#14161F; --pierre:#8A8F98; --ligne:#E3DDD1; --gris:#4A4E59;
+  --titre:'Inter Tight',system-ui,sans-serif; --serif:'Instrument Serif',Georgia,serif; --texte:'Inter',system-ui,sans-serif;
+  --r:12px; --max:1180px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--texte);background:var(--fond);color:var(--encre);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h1,h2,h3{font-family:var(--titre);font-weight:800;letter-spacing:-.035em;line-height:1.02}
+h2{font-size:clamp(30px,5vw,46px);margin-bottom:14px}
+h3{font-size:21px;letter-spacing:-.02em;line-height:1.2}
+.it{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;color:var(--cobalt)}
+.hl{background:linear-gradient(transparent 62%,var(--beurre) 62%,var(--beurre) 92%,transparent 92%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cobalt);margin-bottom:14px}
+.lead{color:var(--gris);max-width:560px;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:16px;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s;font-family:var(--texte);white-space:nowrap}
+.btn-cobalt{background:var(--cobalt);color:#fff}.btn-cobalt:hover{background:var(--cobalt-fonce);transform:translateY(-2px)}
+.btn-ligne{border-color:var(--encre);color:var(--encre);background:transparent}.btn-ligne:hover{background:var(--encre);color:#fff}
+.lien{font-weight:600;display:inline-flex;align-items:center;gap:6px;border-bottom:2px solid var(--beurre);padding-bottom:1px;background:none;border-top:0;border-left:0;border-right:0;font-family:var(--texte);font-size:inherit;color:inherit;cursor:pointer}
+.lien:hover{border-bottom-color:var(--cobalt);color:var(--cobalt)}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.04em;padding:4px 10px;border-radius:999px;background:var(--fond);border:1px solid var(--ligne)}
+.tag.b{background:var(--beurre);border-color:var(--beurre)}
+.card{background:var(--surface);border:1px solid var(--ligne);border-radius:var(--r)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--encre);color:#fff;padding:8px 14px;border-radius:8px;z-index:400}.skip:focus{left:8px}
+.band{background:var(--surface);border-block:1px solid var(--ligne)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
+
+/* ================= Logo « rise and bloom » ================= */
+.logo{display:inline-flex;align-items:center;gap:9px;font-family:var(--titre);font-weight:800;font-size:20px;letter-spacing:-.045em;white-space:nowrap}
+.logo svg{width:30px;height:30px;flex-shrink:0}
+.logo .and{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--cobalt);letter-spacing:0;font-size:21px;margin:0 .22em}
+
+/* ================= Navigation ================= */
+header{position:sticky;top:0;z-index:100;background:rgba(244,240,232,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--ligne)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.nav-links{display:none;list-style:none;gap:2px}
+.nav-links a{padding:8px 11px;border-radius:999px;font-weight:500;font-size:15px}
+.nav-links a:hover{background:var(--surface)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{display:inline-flex;border:1px solid var(--ligne);border-radius:999px;padding:3px;background:var(--surface)}
+.lang button{border:0;background:none;font:600 13px var(--texte);padding:6px 10px;border-radius:999px;cursor:pointer;color:var(--pierre);min-height:32px}
+.lang button[aria-pressed="true"]{background:var(--encre);color:#fff}
+.nav .btn{display:none;min-height:42px;padding:9px 18px;font-size:15px}
+.burger{background:none;border:0;width:44px;height:44px;cursor:pointer;display:grid;place-items:center}
+.burger span{display:block;width:22px;height:2px;background:var(--encre);border-radius:2px;position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--encre);border-radius:2px;transition:transform .25s}
+.burger span::before{top:-7px}.burger span::after{top:7px}
+header.open .burger span{background:transparent}
+header.open .burger span::before{transform:translateY(7px) rotate(45deg)}
+header.open .burger span::after{transform:translateY(-7px) rotate(-45deg)}
+.drawer{display:none;padding:8px 20px 28px;border-top:1px solid var(--ligne)}
+header.open .drawer{display:block}
+.drawer a{display:block;font-family:var(--titre);font-weight:800;font-size:30px;letter-spacing:-.035em;padding:9px 0}
+.drawer .btn{margin-top:16px;width:100%;font-family:var(--texte);font-size:16px;letter-spacing:0}
+@media(min-width:1000px){.nav-links{display:flex}.nav .btn{display:inline-flex}.burger{display:none}header.open .drawer{display:none}}
+
+/* ================= Hero ================= */
+.hero{padding:36px 0 64px}
+.hero-grid{display:grid;gap:36px}
+.hero h1{font-size:clamp(42px,8.2vw,78px);margin-bottom:20px}
+.hero .lead{margin-bottom:24px}
+.inline-form{display:flex;flex-wrap:wrap;gap:10px;max-width:520px}
+.inline-form input{flex:1 1 220px;font:16px var(--texte);padding:13px 20px;border-radius:999px;border:1.5px solid var(--encre);background:var(--surface);min-height:52px}
+.inline-form .btn{flex:0 0 auto;min-height:52px}
+.fine{font-size:13.5px;color:var(--gris);margin-top:10px;max-width:520px}
+.hero-links{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:22px}
+.ok{display:none;background:var(--beurre);border-radius:12px;padding:12px 16px;font-weight:600;font-size:15px;color:var(--encre);margin-top:10px}
+
+/* ---------- Le studio animé : Rise, puis Bloom ---------- */
+.studio{position:relative;background:var(--cobalt);border-radius:28px;min-height:380px;overflow:hidden;color:#fff;cursor:pointer;isolation:isolate}
+.studio svg.scene{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.studio .sun,.studio .petal,.studio .petals{transform-box:view-box;transform-origin:240px 330px}
+.studio .sun{transform:translateY(190px)}
+.studio .petal{transform:scale(0) rotate(-20deg)}
+.studio .glow{opacity:0}
+.studio .hz{stroke-dasharray:430;stroke-dashoffset:430}
+.studio .water line{opacity:0}
+.studio.go .hz{animation:draw .9s ease forwards}
+.studio.go .sun{animation:rise 1.4s .25s cubic-bezier(.2,.85,.25,1) forwards}
+.studio.go .glow{animation:fade 1.2s 1s ease forwards,pulse 5s 3.2s ease-in-out infinite}
+.studio.go .petal{animation:bloom .95s cubic-bezier(.25,1.5,.35,1) forwards;animation-delay:calc(1.55s + var(--i) * 75ms)}
+.studio.go .petals{animation:sway 10s 3.2s ease-in-out infinite}
+.studio.go .water line{animation:shimmer 3.2s ease-in-out infinite;animation-delay:calc(1.4s + var(--i) * .35s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes rise{to{transform:translateY(0)}}
+@keyframes fade{to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.75}50%{opacity:1}}
+@keyframes bloom{to{transform:scale(1) rotate(0)}}
+@keyframes sway{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes shimmer{0%,100%{opacity:.15}50%{opacity:.55}}
+.words{position:absolute;left:24px;right:24px;bottom:22px;z-index:2;display:flex;align-items:baseline;gap:.24em;font-family:var(--titre);font-weight:800;letter-spacing:-.05em;font-size:clamp(40px,7vw,60px);line-height:1}
+.words span{opacity:0;transform:translateY(24px);display:inline-block}
+.words .w2,.words .w3{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0}
+.words .w3{color:var(--beurre)}
+.studio.go .w1{animation:up .8s .7s cubic-bezier(.2,.8,.2,1) forwards}
+.studio.go .w2{animation:up .7s 1.7s cubic-bezier(.2,.8,.2,1) forwards}
+.studio.go .w3{animation:up .8s 1.95s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.float{position:absolute;z-index:3;background:var(--surface);color:var(--encre);border-radius:14px;padding:12px 14px;box-shadow:0 18px 40px rgba(10,16,60,.28);font-size:13.5px;line-height:1.35;max-width:220px;opacity:0;transform:translateY(12px) scale(.96)}
+.float b{display:block;font-family:var(--titre);font-size:16px;letter-spacing:-.02em;margin-top:4px}
+.float.f1{top:18px;left:16px}
+.float.f2{top:92px;right:16px}
+.studio.go .f1{animation:pop .6s 2.7s cubic-bezier(.2,1.3,.4,1) forwards}
+.studio.go .f2{animation:pop .6s 2.95s cubic-bezier(.2,1.3,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.replay{position:absolute;z-index:3;right:16px;bottom:20px;font:600 12px var(--texte);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.7);background:none;border:0;cursor:pointer;padding:6px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22A06B;margin-right:6px;vertical-align:middle}
+@media(min-width:900px){.hero{padding:64px 0 96px}.hero-grid{grid-template-columns:1.08fr .92fr;align-items:center;gap:56px}.studio{min-height:500px}.float.f1{top:24px;left:24px}.float.f2{top:104px;right:24px}.words{left:32px;bottom:30px}}
+
+/* ================= Fondatrice (remontée) ================= */
+.founder{display:grid;gap:32px;align-items:center}
+.portrait{position:relative;width:min(100%,300px);aspect-ratio:4/5;border-radius:24px;background:var(--cobalt);box-shadow:14px 14px 0 var(--beurre);overflow:hidden;display:grid;place-items:center;color:#fff;font-family:var(--serif);font-style:italic;font-size:110px}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .badge{position:absolute;left:14px;bottom:14px;z-index:2;background:var(--surface);color:var(--encre);font:600 13px var(--texte);padding:7px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(20,22,31,.18)}
+.portrait .badge::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--beurre);margin-right:7px}
+.story{font-size:18px;color:var(--gris);max-width:640px;margin-top:14px}
+.story strong{color:var(--encre);font-weight:600}
+.story + .story{margin-top:12px}
+.story.key{font-family:var(--titre);font-weight:800;font-size:clamp(22px,2.6vw,28px);letter-spacing:-.03em;line-height:1.2;color:var(--encre);margin:22px 0 10px;padding-left:16px;border-left:4px solid var(--beurre)}
+.sign{margin-top:20px;font-family:var(--serif);font-style:italic;font-size:26px;color:var(--cobalt)}
+.sign small{display:block;font-family:var(--texte);font-style:normal;font-size:14px;color:var(--pierre)}
+.what{font-size:17px;color:var(--gris);max-width:760px;margin-top:40px}
+.what strong{color:var(--encre)}
+.pillars3{display:grid;gap:12px;margin-top:16px}
+.pillars3 a{display:block;padding:18px 20px;border-radius:var(--r);background:var(--fond);border:1px solid var(--ligne);transition:border-color .2s}
+.pillars3 a:hover{border-color:var(--cobalt)}
+.pillars3 b{font-family:var(--titre);font-size:19px;letter-spacing:-.02em;display:block}
+.pillars3 span{font-size:15px;color:var(--gris)}
+.name{display:grid;gap:12px;margin-top:12px}
+.name div{padding:16px 18px;border-left:3px solid var(--cobalt);background:var(--fond);border-radius:0 10px 10px 0}
+.name div:nth-child(2){border-left-color:var(--beurre)}
+.name b{font-family:var(--titre);font-size:19px;letter-spacing:-.02em}
+.name p{font-size:15.5px;color:var(--gris)}
+@media(min-width:900px){.founder{grid-template-columns:300px 1fr;gap:56px;align-items:start}.portrait{width:100%;position:sticky;top:96px}.pillars3{grid-template-columns:repeat(4,1fr)}.name{grid-template-columns:1fr 1fr}}
+
+/* ================= Où en es-tu ================= */
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 28px}
+.pill{border:1.5px solid var(--encre);background:transparent;border-radius:999px;padding:11px 18px;font:600 15px var(--texte);cursor:pointer;min-height:46px;color:var(--encre);transition:background .2s,color .2s}
+.pill[aria-pressed="true"]{background:var(--encre);color:#fff}
+.reco{display:grid;gap:16px}
+.reco .card{padding:22px}
+.reco .k{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pierre);margin-bottom:8px;display:block}
+.reco p{color:var(--gris);font-size:15.5px;margin:8px 0 14px}
+@media(min-width:760px){.reco{grid-template-columns:1fr 1fr}}
+
+/* ================= Outil vedette ================= */
+.tool{display:grid;gap:32px;align-items:center}
+.sheet{background:var(--surface);border:1px solid var(--ligne);border-radius:18px;padding:16px;box-shadow:0 20px 50px rgba(20,22,31,.08)}
+.sheet-top{display:flex;gap:6px;margin-bottom:12px}.sheet-top i{width:10px;height:10px;border-radius:50%;background:var(--ligne)}
+.row{display:grid;grid-template-columns:1.4fr 1fr .9fr;gap:8px;align-items:center;padding:10px 8px;border-top:1px solid var(--ligne);font-size:14px}
+.row.h{border-top:0;font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--pierre)}
+.st{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;justify-self:start}
+.st.s1{background:#E7ECFF;color:var(--cobalt)}.st.s2{background:#FFF3C7;color:#7A5A00}.st.s3{background:#E3F4EA;color:#17704A}.st.s4{background:#FBE7E4;color:#A33A2B}
+.relance{color:#A33A2B;font-weight:600}
+@media(min-width:900px){.tool{grid-template-columns:1fr 1fr;gap:64px}}
+
+/* ================= Guides ================= */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{border:1px solid var(--ligne);background:var(--surface);border-radius:999px;padding:8px 14px;font:600 14px var(--texte);cursor:pointer;min-height:40px;color:var(--encre)}
+.filters button[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+.grid3{display:grid;gap:16px}
+.guide{padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .2s,border-color .2s;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.guide:hover{transform:translateY(-3px);border-color:var(--cobalt)}
+.guide[hidden]{display:none}
+.guide .meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:var(--pierre)}
+.guide p{color:var(--gris);font-size:15.5px;flex:1}
+.guide .lien{align-self:flex-start;font-size:15px}
+@media(min-width:760px){.grid3{grid-template-columns:repeat(3,1fr)}}
+
+/* ================= YouTube ================= */
+.video{display:flex;flex-direction:column;gap:12px}
+.thumb-v{aspect-ratio:16/9;border-radius:14px;background:var(--cobalt);position:relative;overflow:hidden;padding:18px;display:flex;align-items:flex-end;color:#fff}
+.thumb-v::before{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:var(--beurre);opacity:.9}
+.thumb-v span{position:relative;font-family:var(--titre);font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1.05;max-width:78%}
+.play{position:absolute;right:16px;bottom:16px;width:52px;height:52px;border-radius:50%;background:#fff;display:grid;place-items:center;transition:transform .2s}
+.play::after{content:"";border-left:14px solid var(--cobalt);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.video:hover .play{transform:scale(1.08)}
+.video h3{font-size:18px}
+.video p{font-size:14.5px;color:var(--gris)}
+
+/* ================= Session ================= */
+.session{background:var(--cobalt);color:#fff;border-radius:28px;padding:32px 24px;display:grid;gap:28px;position:relative;overflow:hidden}
+.session .big{font-family:var(--titre);font-weight:800;letter-spacing:-.05em;line-height:.9;font-size:clamp(64px,12vw,120px)}
+.session .big span{display:block;font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:0;font-size:.42em;color:var(--beurre);margin-top:6px}
+.session h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin-bottom:12px}
+.session p{opacity:.9;max-width:520px}
+.session ul{list-style:none;display:grid;gap:8px;margin:18px 0 24px;font-size:15.5px}
+.session li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--beurre);margin-right:10px;vertical-align:middle}
+.session .btn{background:var(--beurre);color:var(--encre)}.session .btn:hover{background:#fff}
+.session .lien{border-bottom-color:var(--beurre);color:#fff;margin-left:18px}
+.session::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(246,211,101,.35)}
+@media(min-width:900px){.session{grid-template-columns:.8fr 1.2fr;padding:56px;align-items:center}}
+
+/* ================= Boutique ================= */
+.prod{padding:16px;display:flex;flex-direction:column;gap:12px}
+.thumb{aspect-ratio:4/3;border-radius:10px;background:var(--fond);position:relative;overflow:hidden;display:grid;place-items:center}
+.paper{width:52%;aspect-ratio:3/4;background:var(--surface);border-radius:4px;box-shadow:0 8px 22px rgba(20,22,31,.12);padding:10% 9%;display:flex;flex-direction:column;gap:7%;transform:rotate(-3deg)}
+.paper.p2{position:absolute;transform:rotate(5deg) translate(28%,6%);opacity:.9}
+.paper i{display:block;height:5%;border-radius:2px;background:var(--ligne)}
+.paper i.c{background:var(--cobalt);width:60%;height:7%}
+.paper i.s{width:70%}
+.prod .bot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto}
+.prod .price{font-family:var(--titre);font-weight:800;font-size:20px;letter-spacing:-.02em}
+
+/* ================= Newsletter ================= */
+.news{background:var(--encre);color:#fff;border-radius:28px;padding:36px 24px;display:grid;gap:24px}
+.news h2 .it{color:var(--beurre)}
+.news p{opacity:.85}
+.news ul{list-style:none;display:grid;gap:8px;margin-top:16px}
+.news li::before{content:"✓";color:var(--beurre);font-weight:700;margin-right:10px}
+.news .inline-form input{border-color:#fff;background:transparent;color:#fff}
+.news .inline-form input::placeholder{color:rgba(255,255,255,.6)}
+.news .btn-cobalt{background:var(--beurre);color:var(--encre)}
+.news .fine{color:rgba(255,255,255,.7)}
+@media(min-width:900px){.news{grid-template-columns:1fr 1fr;padding:56px;align-items:center}}
+
+/* ================= Pop-up newsletter ================= */
+.pop{position:fixed;left:16px;right:16px;bottom:16px;z-index:300;background:var(--surface);border-radius:22px;padding:24px 22px 20px;box-shadow:0 24px 70px rgba(20,22,31,.28);border:1px solid var(--ligne);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .35s,transform .45s cubic-bezier(.2,1.2,.4,1),visibility .35s}
+.pop.show{opacity:1;visibility:visible;transform:none}
+.pop .x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--fond);cursor:pointer;font-size:22px;line-height:1;color:var(--encre)}
+.pop .sunmini{width:46px;height:23px;border-radius:46px 46px 0 0;background:var(--beurre);margin-bottom:-2px;position:relative}
+.pop .hz{width:70px;height:3px;background:var(--cobalt);border-radius:3px;margin:0 0 16px -12px}
+.pop h2{font-size:26px;letter-spacing:-.03em;margin-bottom:8px;padding-right:30px}
+.pop p{color:var(--gris);font-size:15.5px;margin-bottom:16px}
+.pop .later{display:block;margin:12px auto 0;background:none;border:0;font:500 14px var(--texte);color:var(--pierre);cursor:pointer;text-decoration:underline}
+@media(min-width:640px){.pop{left:auto;right:24px;bottom:24px;width:400px}}
+
+/* ================= Footer ================= */
+footer{padding:56px 0 40px}
+.foot{display:grid;gap:32px}
+.foot h4{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--pierre);margin-bottom:10px}
+.foot ul{list-style:none;display:grid;gap:8px;font-size:15.5px}
+.foot ul a:hover{color:var(--cobalt)}
+.foot-bottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--ligne);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px;color:var(--pierre)}
+@media(min-width:760px){.foot{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .studio *{animation:none!important}
+  .studio .sun,.studio .petal,.studio .petals{transform:none}
+  .studio .glow,.studio .words span,.studio .float{opacity:1;transform:none}
+  .studio .hz{stroke-dashoffset:0}.studio .water line{opacity:.35}
+  .replay{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Aller au contenu</a>
+
+<!-- ================= NAVIGATION ================= -->
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo" aria-label="Rise and Bloom — accueil">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2F49D1"/><path d="M8 21a8 8 0 0 1 16 0z" fill="#F6D365"/><path d="M6 21.5h20" stroke="#F4F0E8" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>rise<span class="and">and</span>bloom</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#apropos" data-i18n="nav.about">À propos</a></li>
+      <li><a href="#guides" data-i18n="nav.guides">Guides</a></li>
+      <li><a href="#outils" data-i18n="nav.tools">Outils</a></li>
+      <li><a href="#videos" data-i18n="nav.videos">Vidéos</a></li>
+      <li><a href="#sessions" data-i18n="nav.sessions">Sessions</a></li>
+      <li><a href="#boutique" data-i18n="nav.shop">Boutique</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="btn btn-cobalt" data-open-pop data-i18n="nav.cta">Newsletter</button>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+    </div>
+  </div>
+  <nav class="drawer" id="drawer" aria-label="Menu mobile">
+    <a href="#apropos" data-i18n="nav.about">À propos</a>
+    <a href="#guides" data-i18n="nav.guides">Guides</a>
+    <a href="#outils" data-i18n="nav.tools">Outils</a>
+    <a href="#videos" data-i18n="nav.videos">Vidéos</a>
+    <a href="#sessions" data-i18n="nav.sessions">Sessions</a>
+    <a href="#boutique" data-i18n="nav.shop">Boutique</a>
+    <a href="#newsletter" class="btn btn-cobalt" data-i18n="nav.cta2">S'abonner à la newsletter</a>
+  </nav>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Étudiant·e·s et nouveaux diplômé·e·s · FR / EN</span>
+      <h1 data-i18n="hero.title">Le guide qu'on aurait aimé avoir pour ton <span class="it">premier</span> <span class="hl">emploi.</span></h1>
+      <p class="lead" data-i18n="hero.lead">Des guides concrets, des outils gratuits, des vidéos et des Sessions en personne pour lancer ta carrière au Canada, partagés par quelqu'un qui vient de le vivre.</p>
+            <form class="inline-form" data-form data-source="accueil"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+        <label for="h-mail" class="sr" data-i18n="form.label">Ton courriel</label>
+        <input id="h-mail" type="email" required autocomplete="email" placeholder="toi@exemple.com" />
+        <button class="btn btn-cobalt" type="submit" data-i18n="form.cta">Je m'abonne</button>
+        <p class="ok" role="status" data-i18n="form.ok">Bienvenue ! Regarde ta boîte courriel.</p>
+      </form>
+      <p class="fine" data-i18n="hero.fine">Chaque semaine : une dose de motivation et ta to-do de la semaine. Gratuit, désinscription en un clic.</p>
+      <div class="hero-links">
+        <a href="#outils" class="lien" data-i18n="hero.l0">Prendre l'outil gratuit →</a>
+        <a href="#guides" class="lien" data-i18n="hero.l1">Lire les guides →</a>
+      </div>
+    </div>
+
+    <!-- Studio animé : le soleil se lève (rise), puis la fleur s'ouvre (bloom). Clic = rejouer. -->
+    <div class="studio" id="studio" role="img" aria-label="Un soleil se lève sur l'horizon puis s'ouvre en fleur : rise and bloom">
+      <svg class="scene" viewBox="0 0 480 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs>
+          <clipPath id="sky"><rect x="0" y="0" width="480" height="331"/></clipPath>
+          <radialGradient id="glowg"><stop offset="0" stop-color="#F6D365" stop-opacity=".55"/><stop offset="1" stop-color="#F6D365" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g clip-path="url(#sky)">
+          <circle class="glow" cx="240" cy="330" r="210" fill="url(#glowg)"/>
+          <g class="petals">
+            <g transform="rotate(-80 240 330)"><ellipse class="petal" style="--i:0" cx="240" cy="190" rx="17" ry="54" fill="#F4F0E8" opacity=".9"/></g>
+            <g transform="rotate(-60 240 330)"><ellipse class="petal" style="--i:1" cx="240" cy="182" rx="19" ry="60" fill="#F6D365"/></g>
+            <g transform="rotate(-40 240 330)"><ellipse class="petal" style="--i:2" cx="240" cy="176" rx="20" ry="64" fill="#F4F0E8" opacity=".9"/></g>
+            <g transform="rotate(-20 240 330)"><ellipse class="petal" style="--i:3" cx="240" cy="172" rx="21" ry="67" fill="#F6D365"/></g>
+            <g transform="rotate(0 240 330)"><ellipse class="petal" style="--i:4" cx="240" cy="168" rx="22" ry="70" fill="#F4F0E8" opacity=".95"/></g>
+            <g transform="rotate(20 240 330)"><ellipse class="petal" style="--i:5" cx="240" cy="172" rx="21" ry="67" fill="#F6D365"/></g>
+            <g transform="rotate(40 240 330)"><ellipse class="petal" style="--i:6" cx="240" cy="176" rx="20" ry="64" fill="#F4F0E8" opacity=".9"/></g>
+            <g transform="rotate(60 240 330)"><ellipse class="petal" style="--i:7" cx="240" cy="182" rx="19" ry="60" fill="#F6D365"/></g>
+            <g transform="rotate(80 240 330)"><ellipse class="petal" style="--i:8" cx="240" cy="190" rx="17" ry="54" fill="#F4F0E8" opacity=".9"/></g>
+          </g>
+          <circle class="sun" cx="240" cy="330" r="84" fill="#F6D365"/>
+        </g>
+        <line class="hz" x1="25" y1="331" x2="455" y2="331" stroke="#F4F0E8" stroke-width="3" stroke-linecap="round"/>
+        <g class="water" stroke="#F4F0E8" stroke-width="2.5" stroke-linecap="round">
+          <line style="--i:0" x1="190" y1="350" x2="290" y2="350"/>
+          <line style="--i:1" x1="210" y1="364" x2="270" y2="364"/>
+          <line style="--i:2" x1="226" y1="377" x2="254" y2="377"/>
+        </g>
+      </svg>
+      <div class="float f1"><span class="tag b" data-i18n="hero.f1t">Gratuit</span><b data-i18n="hero.f1">Fichier de suivi de candidatures</b></div>
+      <div class="float f2"><span><span class="dot"></span><span data-i18n="hero.f2t">Chaque semaine</span></span><b data-i18n="hero.f2">Motivation + to-do</b></div>
+      <div class="words" aria-hidden="true"><span class="w1">rise</span><span class="w2">and</span><span class="w3">bloom</span></div>
+      <button type="button" class="replay" id="replay" data-i18n="hero.replay">↻ Rejouer</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= À PROPOS / FONDATRICE (remontée) ================= -->
+<section id="apropos" class="band">
+  <div class="wrap">
+    <div class="pillars3">
+      <a href="#guides" class="reveal"><b data-i18n="pl.1t">Guides</b><span data-i18n="pl.1">Étape par étape, du stage au premier emploi.</span></a>
+      <a href="#outils" class="reveal"><b data-i18n="pl.2t">Outils</b><span data-i18n="pl.2">Gratuits et prêts à l'emploi.</span></a>
+      <a href="#videos" class="reveal"><b data-i18n="pl.3t">Vidéos</b><span data-i18n="pl.3">Mes conseils sur YouTube.</span></a>
+      <a href="#sessions" class="reveal"><b data-i18n="pl.4t">Sessions</b><span data-i18n="pl.4">Des rencontres en personne à Montréal.</span></a>
+    </div>
+    <div class="name">
+      <!-- ✏️ Remplacer par ton histoire du nom -->
+      <div class="reveal"><b>Rise</b><p data-i18n="about.rise">Se lever, oser, faire le premier pas même quand ce n'est pas parfait.</p></div>
+      <div class="reveal"><b>Bloom</b><p data-i18n="about.bloom">S'épanouir à son rythme, avec les bons outils et les bonnes personnes autour de soi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OÙ EN ES-TU ================= -->
+<section aria-labelledby="stage-t">
+  <div class="wrap">
+    <span class="eyebrow" data-i18n="stage.eyebrow">Par où commencer</span>
+    <h2 id="stage-t" data-i18n="stage.title">Où en es-tu&nbsp;?</h2>
+    <div class="pills" role="group" aria-label="Choisis ton étape">
+      <button class="pill" type="button" data-stage="0" aria-pressed="true" data-i18n="stage.p0">Je cherche un stage</button>
+      <button class="pill" type="button" data-stage="1" aria-pressed="false" data-i18n="stage.p1">Je finis mes études</button>
+      <button class="pill" type="button" data-stage="2" aria-pressed="false" data-i18n="stage.p2">Je postule sans réponse</button>
+      <button class="pill" type="button" data-stage="3" aria-pressed="false" data-i18n="stage.p3">Je commence mon premier emploi</button>
+    </div>
+    <div class="reco" aria-live="polite">
+      <article class="card"><span class="k" data-i18n="stage.kg">Le guide à lire</span><h3 id="r-g"></h3><p id="r-gp"></p><a href="#guides" class="lien" data-i18n="stage.read">Voir les guides →</a></article>
+      <article class="card"><span class="k" data-i18n="stage.kt">L'outil à prendre</span><h3 id="r-t"></h3><p id="r-tp"></p><a href="#outils" class="lien" data-i18n="stage.get">Recevoir gratuitement →</a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTIL VEDETTE ================= -->
+<section id="outils" class="band">
+  <div class="wrap tool">
+    <div class="sheet reveal" aria-hidden="true">
+      <div class="sheet-top"><i></i><i></i><i></i></div>
+      <div class="row h"><span data-i18n="sheet.h1">Entreprise</span><span data-i18n="sheet.h2">Statut</span><span data-i18n="sheet.h3">Relance</span></div>
+      <div class="row"><span>Banque · Stage data</span><span class="st s3" data-i18n="sheet.s3">Entrevue</span><span>—</span></div>
+      <div class="row"><span>Agence · Marketing</span><span class="st s1" data-i18n="sheet.s1">Envoyée</span><span class="relance" data-i18n="sheet.r1">Aujourd'hui</span></div>
+      <div class="row"><span>Startup · Ops</span><span class="st s2" data-i18n="sheet.s2">Relancée</span><span>14 nov.</span></div>
+      <div class="row"><span>Ville · Analyste</span><span class="st s4" data-i18n="sheet.s4">Refusée</span><span>—</span></div>
+      <div class="row"><span>Hôpital · RH</span><span class="st s1" data-i18n="sheet.s1">Envoyée</span><span>18 nov.</span></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="tool.eyebrow">Outil gratuit · Excel et Google Sheets</span>
+      <h2 data-i18n="tool.title">Le fichier de suivi de mon <span class="it">TikTok.</span></h2>
+      <p class="lead" data-i18n="tool.lead">Où tu as postulé, quand relancer, où en est chaque processus. Les relances en retard passent au rouge toutes seules. Tu le reçois par courriel, avec la newsletter.</p>
+            <form class="inline-form" data-form data-source="outil" style="margin-top:22px"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+        <label for="t-mail" class="sr" data-i18n="form.label">Ton courriel</label>
+        <input id="t-mail" type="email" required autocomplete="email" placeholder="toi@exemple.com" />
+        <button class="btn btn-cobalt" type="submit" data-i18n="tool.cta">Recevoir le fichier</button>
+        <p class="ok" role="status" data-i18n="form.ok3">C'est envoyé ! Regarde ta boîte courriel.</p>
+      </form>
+      <p class="fine" data-i18n="form.fine">En t'inscrivant, tu reçois aussi la newsletter chaque semaine. Désinscription en un clic.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUIDES ================= -->
+<section id="guides">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow" data-i18n="guides.eyebrow">Guides</span><h2 data-i18n="guides.title">Du vécu, <span class="it">pas de la théorie.</span></h2></div>
+      <p class="fine" style="max-width:360px;margin:0" data-i18n="guides.note">De nouveaux guides arrivent régulièrement. Abonne-toi pour les recevoir en premier.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer par étape">
+      <button type="button" data-filter="all" aria-pressed="true" data-i18n="f.all">Tous</button>
+      <button type="button" data-filter="1" aria-pressed="false" data-i18n="step.1">1 · Trouver</button>
+      <button type="button" data-filter="2" aria-pressed="false" data-i18n="step.2">2 · Postuler</button>
+      <button type="button" data-filter="3" aria-pressed="false" data-i18n="step.3">3 · Décrocher</button>
+      <button type="button" data-filter="4" aria-pressed="false" data-i18n="step.4">4 · Démarrer</button>
+    </div>
+    <!-- ✏️ Ajoute, retire ou renomme les guides ici. Quand un guide est prêt : remplace « Bientôt » et relie la carte à sa page. -->
+    <div class="grid3">
+      <button type="button" class="card guide reveal" data-step="1" data-open-pop><div class="meta"><span class="tag" data-i18n="step.1">1 · Trouver</span><span class="tag b" data-i18n="soon">Bientôt</span></div><h3 data-i18n="g2.t">Le coop, expliqué par quelqu'un qui en a fait trois</h3><p data-i18n="g2.p">Comment ça marche, quand postuler, et pourquoi ça change tout pour ton premier emploi.</p><span class="lien" data-i18n="g.notify">M'avertir →</span></button>
+      <button type="button" class="card guide reveal" data-step="1" data-open-pop><div class="meta"><span class="tag" data-i18n="step.1">1 · Trouver</span><span class="tag b" data-i18n="soon">Bientôt</span></div><h3 data-i18n="g4.t">Où chercher un stage au Québec et en Ontario</h3><p data-i18n="g4.p">Les sites, les réseaux et les périodes à ne pas manquer.</p><span class="lien" data-i18n="g.notify">M'avertir →</span></button>
+      <button type="button" class="card guide reveal" data-step="2" data-open-pop><div class="meta"><span class="tag" data-i18n="step.2">2 · Postuler</span><span class="tag b" data-i18n="soon">Bientôt</span></div><h3 data-i18n="g1.t">Ton CV sans expérience : quoi mettre à la place</h3><p data-i18n="g1.p">Projets, jobs étudiants, implication : comment les transformer en lignes qui donnent des entrevues.</p><span class="lien" data-i18n="g.notify">M'avertir →</span></button>
+      <button type="button" class="card guide reveal" data-step="2" data-open-pop><div class="meta"><span class="tag" data-i18n="step.2">2 · Postuler</span><span class="tag b" data-i18n="soon">Bientôt</span></div><h3 data-i18n="g5.t">Le message LinkedIn exact à envoyer à un·e recruteur·e</h3><p data-i18n="g5.p">Court, poli, efficace. Avec trois versions à copier.</p><span class="lien" data-i18n="g.notify">M'avertir →</span></button>
+      <button type="button" class="card guide reveal" data-step="3" data-open-pop><div class="meta"><span class="tag" data-i18n="step.3">3 · Décrocher</span><span class="tag b" data-i18n="soon">Bientôt</span></div><h3 data-i18n="g3.t">3 questions à poser à la fin d'une entrevue</h3><p data-i18n="g3.p">« Avez-vous des questions ? » fait partie de l'évaluation. Voici quoi répondre.</p><span class="lien" data-i18n="g.notify">M'avertir →</span></button>
+      <button type="button" class="card guide reveal" data-step="4" data-open-pop><div class="meta"><span class="tag" data-i18n="step.4">4 · Démarrer</span><span class="tag b" data-i18n="soon">Bientôt</span></div><h3 data-i18n="g6.t">Ce qu'on ne te dit pas sur ton premier mois en entreprise</h3><p data-i18n="g6.p">Les codes, les erreurs à éviter et comment te faire remarquer.</p><span class="lien" data-i18n="g.notify">M'avertir →</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= YOUTUBE ================= -->
+<section id="videos" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow" data-i18n="yt.eyebrow">Sur YouTube</span><h2 data-i18n="yt.title">Mes conseils <span class="it">en vidéo.</span></h2></div>
+      <!-- ✏️ Remplace # par le lien de ta chaîne YouTube -->
+      <a href="#" target="_blank" rel="noopener" class="btn btn-ligne" data-i18n="yt.cta">Voir la chaîne YouTube</a>
+    </div>
+    <!-- ✏️ Remplace chaque # par le lien de la vidéo, et les titres par les vrais -->
+    <div class="grid3">
+      <a class="video reveal" href="#" target="_blank" rel="noopener"><div class="thumb-v"><span data-i18n="v1.th">Mon fichier de suivi</span><i class="play"></i></div><h3 data-i18n="v1.t">Mon fichier de suivi de candidatures, expliqué pas à pas</h3><p data-i18n="v1.p">Comment je l'utilise pour ne jamais perdre le fil.</p></a>
+      <a class="video reveal" href="#" target="_blank" rel="noopener"><div class="thumb-v"><span data-i18n="v2.th">CV sans expérience</span><i class="play"></i></div><h3 data-i18n="v2.t">CV sans expérience : on le corrige ensemble</h3><p data-i18n="v2.p">Avant / après, ligne par ligne.</p></a>
+      <a class="video reveal" href="#" target="_blank" rel="noopener"><div class="thumb-v"><span data-i18n="v3.th">3 stages coop</span><i class="play"></i></div><h3 data-i18n="v3.t">3 stages coop : ce que j'aurais aimé savoir</h3><p data-i18n="v3.p">Les leçons de mon parcours, sans filtre.</p></a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SESSION ================= -->
+<section id="sessions">
+  <div class="wrap">
+    <div class="session reveal">
+      <div class="big" data-i18n="sess.date">Janv.<span>2027 · Montréal</span></div>
+      <div>
+        <span class="eyebrow" style="color:var(--beurre)" data-i18n="sess.eyebrow">Rise and Bloom Sessions · n°1</span>
+        <h3 data-i18n="sess.title">CV et candidatures : postuler intelligemment</h3>
+        <p data-i18n="sess.lead">Deux heures dans un café montréalais avec un·e pro du recrutement. Tu repars avec un CV revu et un plan.</p>
+        <ul>
+          <li data-i18n="sess.l1">1 h de formation + 1 h d'atelier pratique</li>
+          <li data-i18n="sess.l2">30 places maximum, prix étudiant</li>
+          <li data-i18n="sess.l3">Date, lieu et intervenant·e annoncés bientôt</li>
+        </ul>
+        <!-- ✏️ Remplacer par le lien Eventbrite quand la billetterie ouvre -->
+        <button type="button" class="btn" data-open-ev data-i18n="sess.cta">Être averti·e en premier</button>
+        <a href="mailto:hello@riseandbloommtl.com?subject=Intervenir%20%C3%A0%20une%20Session" class="lien" data-i18n="sess.speak">Intervenir →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOUTIQUE ================= -->
+<section id="boutique" class="band">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow" data-i18n="shop.eyebrow">Boutique</span><h2 data-i18n="shop.title">Les outils complets, <span class="it">prêts à l'emploi.</span></h2></div>
+      <p class="fine" style="max-width:340px;margin:0" data-i18n="shop.note">Chaque produit inclut la version française et anglaise. Paiement sécurisé sur Etsy.</p>
+    </div>
+    <div class="grid3">
+      <!-- ✏️ Quand un produit est sur Etsy : remplace « Bientôt » par le prix et le bouton par le lien Etsy -->
+      <article class="card prod reveal"><div class="thumb"><div class="paper"><i class="c"></i><i></i><i class="s"></i><i></i><i class="s"></i><i></i></div></div><span class="tag">FR + EN</span><h3 data-i18n="p1.t">Modèle de CV étudiant compatible ATS</h3><div class="bot"><span class="price" data-i18n="soon">Bientôt</span><button type="button" class="lien" data-open-pop data-i18n="g.notify">M'avertir →</button></div></article>
+      <article class="card prod reveal"><div class="thumb"><div class="paper"><i class="c"></i><i></i><i></i><i class="s"></i><i></i></div><div class="paper p2"><i class="c"></i><i></i><i class="s"></i><i></i></div></div><span class="tag">FR + EN</span><h3 data-i18n="p2.t">Kit lettre de motivation</h3><div class="bot"><span class="price" data-i18n="soon">Bientôt</span><button type="button" class="lien" data-open-pop data-i18n="g.notify">M'avertir →</button></div></article>
+      <article class="card prod reveal"><div class="thumb"><div class="paper"><i class="c"></i><i class="s"></i><i></i><i class="s"></i><i></i><i class="s"></i></div></div><span class="tag">FR + EN</span><h3 data-i18n="p3.t">Pack messages LinkedIn et relances</h3><div class="bot"><span class="price" data-i18n="soon">Bientôt</span><button type="button" class="lien" data-open-pop data-i18n="g.notify">M'avertir →</button></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWSLETTER ================= -->
+<section id="newsletter">
+  <div class="wrap">
+    <div class="news reveal">
+      <div>
+        <h2 data-i18n="news.title">Ta dose de motivation, <span class="it">chaque semaine.</span></h2>
+        <p data-i18n="news.lead">Gratuit, dans ta boîte courriel, en français et en anglais.</p>
+        <ul>
+          <li data-i18n="news.l1">Un message de motivation pour bien commencer la semaine</li>
+          <li data-i18n="news.l2">Ta to-do de la semaine pour avancer dans ta recherche</li>
+          <li data-i18n="news.l3">Les nouveaux guides, vidéos et Sessions en premier</li>
+        </ul>
+      </div>
+            <div>
+        <form class="inline-form" data-form data-source="newsletter"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+          <label for="n-mail" class="sr" data-i18n="form.label">Ton courriel</label>
+          <input id="n-mail" type="email" required autocomplete="email" placeholder="toi@exemple.com" />
+          <button class="btn btn-cobalt" type="submit" data-i18n="form.cta">Je m'abonne</button>
+          <p class="ok" role="status" data-i18n="form.ok">Bienvenue ! Regarde ta boîte courriel.</p>
+        </form>
+        <p class="fine" data-i18n="form.fine2">En t'abonnant, tu acceptes de recevoir la newsletter Rise and Bloom. Désinscription en un clic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a href="#" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#2F49D1"/><path d="M8 21a8 8 0 0 1 16 0z" fill="#F6D365"/><path d="M6 21.5h20" stroke="#F4F0E8" stroke-width="1.6" stroke-linecap="round"/></svg><span>rise<span class="and">and</span>bloom</span></a>
+        <p class="fine" style="max-width:300px" data-i18n="foot.tag">Le guide qu'on aurait aimé avoir.</p>
+      </div>
+      <div><h4 data-i18n="foot.explore">Explorer</h4><ul><li><a href="#guides" data-i18n="nav.guides">Guides</a></li><li><a href="#outils" data-i18n="nav.tools">Outils</a></li><li><a href="#videos" data-i18n="nav.videos">Vidéos</a></li><li><a href="#sessions" data-i18n="nav.sessions">Sessions</a></li><li><a href="#boutique" data-i18n="nav.shop">Boutique</a></li></ul></div>
+      <div><h4 data-i18n="foot.collab">Collaborer</h4><ul><li><a href="mailto:hello@riseandbloommtl.com?subject=Intervenir" data-i18n="foot.speak">Intervenir à une Session</a></li><li><a href="mailto:hello@riseandbloommtl.com?subject=Partenariat" data-i18n="foot.partner">Devenir partenaire</a></li><li><a href="mailto:hello@riseandbloommtl.com">hello@riseandbloommtl.com</a></li></ul></div>
+      <!-- ✏️ Vérifie les liens de tes réseaux -->
+      <div><h4 data-i18n="foot.follow">Suivre</h4><ul><li><a href="https://tiktok.com/@ghitas.diary" target="_blank" rel="noopener">TikTok</a></li><li><a href="#" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://instagram.com/riseandbloom" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+    <div class="foot-bottom"><span>© 2026 Rise and Bloom</span><span><a href="#" data-i18n="foot.privacy">Confidentialité</a> · <a href="#" data-i18n="foot.terms">Conditions</a></span></div>
+  </div>
+</footer>
+
+<!-- ================= POP-UP NEWSLETTER ================= -->
+<div class="pop" id="pop" role="dialog" aria-modal="false" aria-labelledby="pop-t" aria-hidden="true">
+  <button type="button" class="x" id="pop-x" aria-label="Fermer">×</button>
+  <div class="sunmini" aria-hidden="true"></div><div class="hz" aria-hidden="true"></div>
+  <h2 id="pop-t" data-i18n="pop.title">Reste dans la boucle.</h2>
+  <p data-i18n="pop.lead">Chaque semaine : une dose de motivation, ta to-do de la semaine, et les nouveaux guides, outils et Sessions en premier.</p>
+    <form class="inline-form" data-form data-source="popup"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+    <label for="p-mail" class="sr" data-i18n="form.label">Ton courriel</label>
+    <input id="p-mail" type="email" required autocomplete="email" placeholder="toi@exemple.com" />
+    <button class="btn btn-cobalt" type="submit" data-i18n="form.cta">Je m'abonne</button>
+    <p class="ok" role="status" data-i18n="form.ok">Bienvenue ! Regarde ta boîte courriel.</p>
+  </form>
+  <p class="fine" data-i18n="pop.fine">Gratuit. Désinscription en un clic.</p>
+  <button type="button" class="later" id="pop-later" data-i18n="pop.later">Plus tard</button>
+</div>
+
+<!-- ================= POP-UP ÉVÉNEMENT (janvier) ================= -->
+<div class="pop" id="evpop" role="dialog" aria-modal="false" aria-labelledby="ev-t" aria-hidden="true">
+  <button type="button" class="x" id="ev-x" aria-label="Fermer">×</button>
+  <div class="sunmini" aria-hidden="true"></div><div class="hz" aria-hidden="true"></div>
+  <span class="eyebrow" data-i18n="ev.eyebrow">Bientôt · Montréal · Fin janvier 2027</span>
+  <h2 id="ev-t" data-i18n="ev.title">Notre premier événement arrive ✨</h2>
+  <p data-i18n="ev.lead">Une soirée avec un·e pro du recrutement : atelier CV, l'art du reach-out et du réseautage. Places limitées (30). Inscris-toi sur la liste pour recevoir les billets en premier.</p>
+  <form class="inline-form" data-form data-source="evenement-janvier"><input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px" />
+    <label for="ev-mail" class="sr" data-i18n="form.label">Ton courriel</label>
+    <input id="ev-mail" type="email" required autocomplete="email" placeholder="toi@exemple.com" />
+    <button class="btn btn-cobalt" type="submit" data-i18n="ev.cta">Je veux être sur la liste</button>
+    <p class="ok" role="status" data-i18n="ev.ok">C'est noté ! Tu seras parmi les premiers à recevoir les billets.</p>
+  </form>
+  <p class="fine" data-i18n="ev.fine">Gratuit et sans engagement. Tu recevras aussi notre newsletter (désinscription en un clic).</p>
+  <button type="button" class="later" id="ev-later" data-i18n="pop.later">Plus tard</button>
+</div>
+
+<script>
+/* ---------- Textes anglais (le français est dans la page) ---------- */
+const EN = {
+  "skip":"Skip to content","nav.about":"About","nav.guides":"Guides","nav.tools":"Tools","nav.videos":"Videos","nav.sessions":"Sessions","nav.shop":"Shop","nav.cta":"Newsletter","nav.cta2":"Subscribe to the newsletter",
+  "hero.eyebrow":"Students and new grads · FR / EN",
+  "hero.title":"The guide we wish we had for your <span class=\"it\">first</span> <span class=\"hl\">job.</span>",
+  "hero.lead":"Practical guides, free tools, videos and in-person Sessions to launch your career in Canada, shared by someone who just went through it.",
+  "hero.fine":"Every week: a dose of motivation and your to-do list for the week. Free, unsubscribe in one click.",
+  "hero.l0":"Get the free tool →","hero.l1":"Read the guides →","hero.f1t":"Free","hero.f1":"Job application tracker","hero.f2t":"Every week","hero.f2":"Motivation + to-do","hero.replay":"↻ Replay",
+  "form.label":"Your email","form.cta":"Subscribe","form.ok":"Welcome! Check your inbox.","form.ok3":"Sent! Check your inbox.",
+  "form.fine":"Signing up also gets you the weekly newsletter. Unsubscribe in one click.","form.fine2":"By subscribing, you agree to receive the Rise and Bloom newsletter. Unsubscribe in one click.",
+  "about.eyebrow":"A note from the founder","about.title":"Hi, I'm <span class=\"it\">Ghita.</span>","about.badge":"Founder",
+  "about.p1":"I've been building my life in Canada for <strong>5 years</strong>: more than <strong>ten student jobs</strong>, challenges, doors that open and others that close. I started my career at a <strong>financial institution</strong> and grew into a <strong>senior role</strong>, while becoming an engineer and content creator.",
+  "about.p2":"At every step, I learned things I wish someone had shared with me sooner.",
+  "about.p3":"That's where Rise and Bloom was born.",
+  "about.p4":"A space for sharing, meeting and supporting each other, because we don't have to learn everything alone. You come for inspiration, advice and opportunities, and you pay it forward.",
+  "about.p5":"Because we go further when we rise together. 🌱",
+  "about.what":"<strong>Rise and Bloom</strong> is a bilingual platform for students and new grads: guides, tools, videos, a weekly newsletter and in-person meetups.",
+  "about.sign":"Founder of Rise and Bloom",
+  "about.rise":"Getting up, daring, taking the first step even when it isn't perfect.","about.bloom":"Growing at your own pace, with the right tools and the right people around you.",
+  "pl.1t":"Guides","pl.1":"Step by step, from internship to first job.","pl.2t":"Tools","pl.2":"Free and ready to use.","pl.3t":"Videos","pl.3":"My advice on YouTube.","pl.4t":"Sessions","pl.4":"In-person meetups in Montreal.",
+  "stage.eyebrow":"Where to start","stage.title":"Where are you at?","stage.p0":"I'm looking for an internship","stage.p1":"I'm finishing school","stage.p2":"I apply but hear nothing","stage.p3":"I'm starting my first job",
+  "stage.kg":"The guide to read","stage.kt":"The tool to grab","stage.read":"See the guides →","stage.get":"Get it free →",
+  "sheet.h1":"Company","sheet.h2":"Status","sheet.h3":"Follow-up","sheet.s1":"Sent","sheet.s2":"Followed up","sheet.s3":"Interview","sheet.s4":"Rejected","sheet.r1":"Today",
+  "tool.eyebrow":"Free tool · Excel and Google Sheets","tool.title":"The tracker from my <span class=\"it\">TikTok.</span>",
+  "tool.lead":"Where you applied, when to follow up, where each process stands. Overdue follow-ups turn red on their own. It comes by email, with the newsletter.","tool.cta":"Send me the tracker",
+  "guides.eyebrow":"Guides","guides.title":"Real experience, <span class=\"it\">not theory.</span>","guides.note":"New guides are on the way. Subscribe to get them first.",
+  "f.all":"All","step.1":"1 · Find","step.2":"2 · Apply","step.3":"3 · Land it","step.4":"4 · Start","soon":"Soon","g.notify":"Notify me →",
+  "g1.t":"No experience? What to put on your resume instead","g1.p":"Projects, student jobs, volunteering: how to turn them into lines that get interviews.",
+  "g2.t":"Co-op, explained by someone who did three","g2.p":"How it works, when to apply, and why it changes everything for your first job.",
+  "g3.t":"3 questions to ask at the end of an interview","g3.p":"“Do you have any questions?” is part of the evaluation. Here's what to say.",
+  "g4.t":"Where to find an internship in Quebec and Ontario","g4.p":"The sites, the networks and the timing you can't miss.",
+  "g5.t":"The exact LinkedIn message to send a recruiter","g5.p":"Short, polite, effective. With three versions to copy.",
+  "g6.t":"What nobody tells you about your first month at work","g6.p":"Unwritten rules, mistakes to avoid and how to get noticed.",
+  "yt.eyebrow":"On YouTube","yt.title":"My advice <span class=\"it\">on video.</span>","yt.cta":"Visit the YouTube channel",
+  "v1.th":"My tracker","v1.t":"My job application tracker, step by step","v1.p":"How I use it so I never lose track.",
+  "v2.th":"No-experience resume","v2.t":"No-experience resume: let's fix it together","v2.p":"Before / after, line by line.",
+  "v3.th":"3 co-op terms","v3.t":"3 co-op terms: what I wish I'd known","v3.p":"Lessons from my journey, unfiltered.",
+  "sess.date":"Jan.<span>2027 · Montreal</span>","sess.eyebrow":"Rise and Bloom Sessions · #1","sess.title":"Resumes and applications: apply smarter",
+  "sess.lead":"Two hours in a Montreal café with a recruiting pro. You leave with a reviewed resume and a plan.",
+  "sess.l1":"1 h of training + 1 h hands-on workshop","sess.l2":"30 spots max, student price","sess.l3":"Date, venue and speaker announced soon","sess.cta":"Be the first to know","sess.speak":"Speak at a Session →",
+  "shop.eyebrow":"Shop","shop.title":"The complete tools, <span class=\"it\">ready to use.</span>","shop.note":"Every product includes the English and French versions. Secure checkout on Etsy.",
+  "p1.t":"ATS-friendly student resume template","p2.t":"Cover letter kit","p3.t":"LinkedIn and follow-up message pack",
+  "news.title":"Your dose of motivation, <span class=\"it\">every week.</span>","news.lead":"Free, in your inbox, in English and French.",
+  "news.l1":"A motivational note to start the week right","news.l2":"Your to-do list for the week to move your search forward","news.l3":"New guides, videos and Sessions first",
+  "ev.eyebrow":"Coming soon · Montreal · Late January 2027","ev.title":"Our first event is coming ✨","ev.lead":"An evening with a recruiting pro: resume workshop, the art of reaching out, and networking. Limited spots (30). Join the list to get tickets first.","ev.cta":"Put me on the list","ev.ok":"You're on the list! You'll be among the first to get tickets.","ev.fine":"Free, no commitment. You'll also get our newsletter (unsubscribe in one click).",
+  "pop.title":"Stay in the loop.","pop.lead":"Every week: a dose of motivation, your to-do list for the week, and new guides, tools and Sessions first.","pop.fine":"Free. Unsubscribe in one click.","pop.later":"Maybe later",
+  "foot.tag":"The guide we wish we had.","foot.explore":"Explore","foot.collab":"Collaborate","foot.speak":"Speak at a Session","foot.partner":"Become a partner","foot.follow":"Follow","foot.privacy":"Privacy","foot.terms":"Terms"
+};
+const STAGES = {
+  fr:[["Le coop, expliqué par quelqu'un qui en a fait trois","Comment ça marche, quand postuler, et quoi mettre sur ton premier CV.","Fichier de suivi de candidatures","Pour ne plus perdre le fil quand tu postules à 20 stages en même temps."],
+      ["Ton CV sans expérience : quoi mettre à la place","Transformer projets et jobs étudiants en lignes qui donnent des entrevues.","Les 7 étapes du recrutement","De l'offre au contrat, avec un conseil pour chaque étape."],
+      ["Pourquoi ta candidature n'est jamais lue","Le filtre ATS expliqué, et les 5 changements à faire ce soir.","Checklist avant de postuler","Les 10 points à vérifier avant de cliquer sur « Postuler »."],
+      ["Ce qu'on ne te dit pas sur ton premier mois","Les codes, les erreurs à éviter et comment te faire remarquer.","Messages types","Se présenter, demander de l'aide, faire un suivi avec ton ou ta gestionnaire."]],
+  en:[["Co-op, explained by someone who did three","How it works, when to apply, and what to put on your first resume.","Job application tracker","So you never lose track when you apply to 20 internships at once."],
+      ["No experience? What to put on your resume instead","Turn projects and student jobs into lines that get interviews.","The 7 hiring steps","From job posting to offer, with a tip for every step."],
+      ["Why your application never gets read","ATS filters explained, and 5 fixes to make tonight.","Before-you-apply checklist","10 things to check before you hit “Apply”."],
+      ["What nobody tells you about your first month","Unwritten rules, mistakes to avoid and how to get noticed.","Message templates","Introduce yourself, ask for help, follow up with your manager."]]
+};
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+
+/* ---------- Langue ---------- */
+const FR = {}; document.querySelectorAll('[data-i18n]').forEach(el => { if(!(el.dataset.i18n in FR)) FR[el.dataset.i18n] = el.innerHTML; });
+let lang = 'fr', stage = 0;
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  const dict = l === 'en' ? EN : FR;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = dict[el.dataset.i18n]; if(v !== undefined) el.innerHTML = v; });
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === l));
+  document.getElementById('pop-x').setAttribute('aria-label', l === 'en' ? 'Close' : 'Fermer');
+  document.getElementById('ev-x').setAttribute('aria-label', l === 'en' ? 'Close' : 'Fermer');
+  renderStage(); store.set('rb-lang', l);
+}
+function renderStage(){
+  const s = STAGES[lang][stage];
+  document.getElementById('r-g').textContent = s[0]; document.getElementById('r-gp').textContent = s[1];
+  document.getElementById('r-t').textContent = s[2]; document.getElementById('r-tp').textContent = s[3];
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+document.querySelectorAll('.pill').forEach(p => p.addEventListener('click', () => {
+  stage = +p.dataset.stage; document.querySelectorAll('.pill').forEach(x => x.setAttribute('aria-pressed', x === p)); renderStage();
+}));
+setLang(store.get('rb-lang') === 'en' ? 'en' : 'fr');
+
+/* ---------- Filtres des guides ---------- */
+document.querySelectorAll('.filters button').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.guide').forEach(g => g.hidden = !(b.dataset.filter === 'all' || g.dataset.step === b.dataset.filter));
+}));
+
+/* ---------- Animation Rise, puis Bloom ---------- */
+const studio = document.getElementById('studio');
+function play(){ studio.classList.remove("go"); void studio.offsetWidth; studio.classList.add("go"); }
+requestAnimationFrame(play);
+studio.addEventListener('click', play);
+
+/* ---------- Pop-up newsletter ---------- */
+const pop = document.getElementById('pop');
+function openPop(){ pop.classList.add('show'); pop.setAttribute('aria-hidden','false'); setTimeout(() => document.getElementById('p-mail').focus({preventScroll:true}), 300); }
+function closePop(remember){ pop.classList.remove('show'); pop.setAttribute('aria-hidden','true'); if(remember) store.set('rb-pop', String(Date.now())); }
+document.getElementById('pop-x').addEventListener('click', () => closePop(true));
+document.getElementById('pop-later').addEventListener('click', () => closePop(true));
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && pop.classList.contains('show')) closePop(true); });
+document.querySelectorAll('[data-open-pop]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openPop(); }));
+
+/* ---------- Pop-up événement (s'ouvre tout seul) ---------- */
+const evpop = document.getElementById('evpop');
+function openEv(){ closePop(false); evpop.classList.add('show'); evpop.setAttribute('aria-hidden','false'); setTimeout(() => document.getElementById('ev-mail').focus({preventScroll:true}), 300); }
+function closeEv(remember){ evpop.classList.remove('show'); evpop.setAttribute('aria-hidden','true'); if(remember) store.set('rb-ev', String(Date.now())); }
+document.getElementById('ev-x').addEventListener('click', () => closeEv(true));
+document.getElementById('ev-later').addEventListener('click', () => closeEv(true));
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && evpop.classList.contains('show')) closeEv(true); });
+document.querySelectorAll('[data-open-ev]').forEach(el => el.addEventListener('click', e => { e.preventDefault(); openEv(); }));
+/* S'ouvre après l'animation, sauf si la personne est déjà sur la liste ou l'a fermé il y a moins de 3 jours */
+const evClosed = +store.get('rb-ev') || 0;
+if(!store.get('rb-ev-sub') && Date.now() - evClosed > 3 * 864e5) setTimeout(openEv, 4500);
+
+/* ---------- Formulaires → Google Sheets ---------- */
+/* ✏️ Colle ici l'URL de ton application web Apps Script (se termine par /exec) */
+const INSCRIPTIONS_URL = 'COLLE_ICI_L_URL_APPS_SCRIPT';
+document.querySelectorAll('[data-form]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault(); if(!f.checkValidity()){ f.reportValidity(); return; }
+  const data = new URLSearchParams({
+    email: f.querySelector('input[type=email]').value,
+    lang: lang, source: f.dataset.source || '', page: location.pathname,
+    website: (f.querySelector('input[name=website]') || {}).value || ''
+  });
+  if(INSCRIPTIONS_URL.startsWith('https://')) fetch(INSCRIPTIONS_URL, {method:'POST', mode:'no-cors', body:data}).catch(() => {});
+  f.querySelector('.ok').style.display = 'block'; f.reset(); store.set('rb-sub','1');
+  if(f.closest('#pop')) setTimeout(() => closePop(false), 1600);
+  if(f.closest('#evpop')){ store.set('rb-ev-sub','1'); setTimeout(() => closeEv(false), 1800); }
+}));
+
+/* ---------- Navigation ---------- */
+const hd = document.getElementById('top'), bg = document.getElementById('burger');
+addEventListener('scroll', () => hd.classList.toggle('scrolled', scrollY > 8), {passive:true});
+bg.addEventListener('click', () => { const o = hd.classList.toggle('open'); bg.setAttribute('aria-expanded', o); });
+document.querySelectorAll('.drawer a').forEach(a => a.addEventListener('click', () => { hd.classList.remove('open'); bg.setAttribute('aria-expanded', 'false'); }));
+
+/* ---------- Apparition au défilement ---------- */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
